@@ -15,6 +15,13 @@ def client(trained_model_path, tmp_path, monkeypatch):
         yield c
 
 
+def test_index_page(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "ChargeCast" in response.text
+
+
 def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
 
