@@ -1,0 +1,15 @@
+# All hyperparameters live here, nothing is hardcoded in train.py (Module 3).
+# Override from the command line, e.g.:  uv run chargecast-train model.learning_rate=0.05
+seed: 42
+
+data:
+  path: data/raw/charging_sessions.csv
+  test_size: 0.2
+
+model:
+  learning_rate: 0.1
+  max_iter: 200
+  max_depth: 8
+
+output:
+  model_path: models/model.joblib

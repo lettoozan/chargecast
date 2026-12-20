@@ -1,0 +1,25 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build training image
+        run: docker build -f dockerfiles/train.dockerfile -t chargecast-train .
+      - name: Build API image
+        run: docker build -f dockerfiles/api.dockerfile -t chargecast-api .
+      - name: Smoke test the API container
+        run: |
+          docker run -d --name api -p 8080:8080 chargecast-api
+          for i in $(seq 1 20); do curl -sf localhost:8080/health && break; sleep 1; done
+          curl -sf -X POST localhost:8080/predict \
+            -H "Content-Type: application/json" \
+            -d '{"station_type":"highway","hour":14,"day_of_week":5,"month":8,"temperature":30}'
+          docker logs api

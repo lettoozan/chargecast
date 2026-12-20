@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated artifacts (reproducible from code + config)
+data/
+models/
+logs/
+outputs/
+*.prof
+
+# Secrets
+.env
+*.json.key
+
+# OS
+.DS_Store
