@@ -1,6 +1,7 @@
 """REST API that serves the model (Module 7) with monitoring (Module 8).
 
 Run locally:  uv run uvicorn chargecast.api:app --reload
+Web page:     http://127.0.0.1:8000/
 Docs:         http://127.0.0.1:8000/docs
 Metrics:      http://127.0.0.1:8000/metrics
 """
@@ -10,12 +11,14 @@ import os
 import time
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
+from importlib.resources import files
 from pathlib import Path
 from typing import Literal
 
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from prometheus_client import CollectorRegistry, Counter, Histogram, make_asgi_app
 from pydantic import BaseModel, Field
 
@@ -72,6 +75,15 @@ def _log_request(path: Path, request: ChargingRequest, kwh: float) -> None:
             writer.writerow(["time", *FEATURES, "expected_kwh"])
         row = request.model_dump()
         writer.writerow([datetime.now(UTC).isoformat(), *[row[c] for c in FEATURES], kwh])
+
+
+# Simple web page (static HTML + JavaScript) that calls /predict from the browser.
+INDEX_HTML = (files("chargecast") / "static" / "index.html").read_text(encoding="utf-8")
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def index() -> str:
+    return INDEX_HTML
 
 
 @app.get("/health")
