@@ -27,6 +27,7 @@ chargecast-drift = "chargecast.drift:app"
 dev = [
     "coverage>=7.5",
     "httpx>=0.27",
+    "locust>=2.48.0",
     "pre-commit>=3.7",
     "pytest>=8.2",
     "ruff>=0.5",
