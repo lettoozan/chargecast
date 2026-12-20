@@ -37,7 +37,7 @@ uv run chargecast-train model.learning_rate=0.05 seed=7   # override any hyperpa
 uv run uvicorn chargecast.api:app --reload                 # serve the model
 ```
 
-Open http://127.0.0.1:8000/docs and try `POST /predict` with:
+Open http://127.0.0.1:8000/ for the web page (form + 24-hour forecast chart), or http://127.0.0.1:8000/docs and try `POST /predict` with:
 
 ```json
 {"station_type": "city", "hour": 18, "day_of_week": 2, "month": 1, "temperature": 3.0}
@@ -62,7 +62,7 @@ uv run ruff check . && uv run ruff format --check .
 | M4 Debugging, profiling, logging | Python logging in `train.py`; training time recorded in metrics; profiling with `cProfile` (see below) |
 | M5 Continuous integration | `pytest` unit tests (data, model, API, drift), coverage, GitHub Actions: test matrix (Python 3.11 + 3.12), `ruff` lint workflow, Docker build workflow; `pre-commit` hooks |
 | M6 Cloud | Planned: push the API image to Artifact Registry and run it on Cloud Run (see *Future work*) |
-| M7 Deployment | FastAPI service, pydantic validation, model loaded once in the lifespan handler, `TestClient` tests, multi-stage `api.dockerfile` |
+| M7 Deployment | FastAPI service with a small web page at `/`, pydantic validation, model loaded once in the lifespan handler, `TestClient` tests, multi-stage `api.dockerfile` |
 | M8 Monitoring | Prometheus `Counter` + `Histogram` on `/metrics` (own `CollectorRegistry`); every request logged; Kolmogorov–Smirnov data-drift check against the training data |
 
 ## Profiling
